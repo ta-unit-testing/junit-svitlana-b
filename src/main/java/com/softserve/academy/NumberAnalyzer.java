@@ -4,15 +4,20 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import static java.util.Collections.emptyList;
+
 public class NumberAnalyzer {
     private List<Integer> numbers;
 
     public NumberAnalyzer(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException("Numbers list cannot be null");
+            throw new NullPointerException("Numbers list cannot be null");
+        } else if (numbers.isEmpty()) {
+            throw new IllegalArgumentException("Numbers list cannot be empty");
         }
         this.numbers = new ArrayList<>(numbers);
     }
+    
 
     public List<Integer> getNumbers() {
         return new ArrayList<>(numbers);

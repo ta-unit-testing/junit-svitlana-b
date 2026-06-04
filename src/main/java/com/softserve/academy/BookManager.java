@@ -102,4 +102,8 @@ public class BookManager {
     public int size() {
         return books.size();
     }
+
+    public List<Book> getBooks() {
+        return new ArrayList<>(books);
+    }
 }

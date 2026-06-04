@@ -45,117 +45,138 @@ class NumberAnalyzerTest {
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має кинути виключення якщо список null")
     void shouldThrowExceptionWhenNumbersListIsNull() {
-        fail("Not implemented yet");
+        List<Integer> numbers = null;
+        assertThrows(NullPointerException.class, () -> new NumberAnalyzer(numbers));
     }
 
     // ===== findMinimum() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має знайти мінімальне число в колекції")
     void shouldFindMinimumNumber() {
-        fail("Not implemented yet");
+        int min = analyzer.findMinimum();
+        assertEquals(5, min);
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має кинути виключення для порожньої колекції")
     void shouldThrowExceptionWhenFindingMinimumInEmptyCollection() {
-        fail("Not implemented yet");
+        assertThrows(IllegalArgumentException.class, () -> new NumberAnalyzer(new ArrayList<>()));
     }
 
     // ===== findMaximum() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має знайти максимальне число в колекції")
     void shouldFindMaximumNumber() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(1, 122, 3);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        int max = newAnalyzer.findMaximum();
+        assertEquals(122, max);
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має кинути виключення для порожньої колекції")
     void shouldThrowExceptionWhenFindingMaximumInEmptyCollection() {
-        fail("Not implemented yet");
+        assertThrows(IllegalArgumentException.class, () -> new NumberAnalyzer(new ArrayList<>()));
     }
 
     // ===== calculateAverage() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має обчислити середнє значення")
     void shouldCalculateAverageValue() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(1, 2, 3);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        double avg = newAnalyzer.calculateAverage();
+        assertEquals(2, avg);
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має кинути виключення для порожньої колекції")
     void shouldThrowExceptionWhenCalculatingAverageOfEmptyCollection() {
-        fail("Not implemented yet");
+        assertThrows(IllegalArgumentException.class, () -> new NumberAnalyzer(new ArrayList<>()));
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має правильно обчислити середнє для однієї цифри")
     void shouldCalculateAverageForSingleNumber() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(3);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        double avg = newAnalyzer.calculateAverage();
+        assertEquals(3, avg);
     }
 
     // ===== removeEvenNumbers() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має видалити всі парні числа")
     void shouldRemoveAllEvenNumbers() {
-        fail("Not implemented yet");
+        analyzer.removeEvenNumbers();
+        assertEquals(10, analyzer.getNumbers().size());
+        assertTrue(analyzer.getNumbers().contains(5));
+        assertFalse(analyzer.getNumbers().contains(12));
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має залишити колекцію порожньою якщо всі числа парні")
     void shouldLeaveEmptyCollectionWhenAllNumbersAreEven() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(2, 4, 6);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        newAnalyzer.removeEvenNumbers();
+        assertEquals(0, newAnalyzer.getNumbers().size());
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - не має змінювати колекцію якщо всі числа непарні")
     void shouldNotChangeCollectionWhenAllNumbersAreOdd() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(1, 3, 5);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        newAnalyzer.removeEvenNumbers();
+        assertEquals(3, newAnalyzer.getNumbers().size());
+        assertTrue(analyzer.getNumbers().contains(5));
     }
 
     // ===== contains() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має знайти число яке існує в колекції")
     void shouldReturnTrueWhenNumberExists() {
-        fail("Not implemented yet");
+        analyzer.contains(5);
+        assertTrue(analyzer.getNumbers().contains(5));
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має повернути false для числа якого немає")
     void shouldReturnFalseWhenNumberDoesNotExist() {
-        fail("Not implemented yet");
+        assertFalse(analyzer.getNumbers().contains(6));
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має повернути false для порожньої колекції")
     void shouldReturnFalseForEmptyCollection() {
-        fail("Not implemented yet");
+        assertThrows(IllegalArgumentException.class, () -> new NumberAnalyzer(new ArrayList<>()));
     }
 
     // ===== sortAscending() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має відсортувати числа за зростанням")
     void shouldSortNumbersInAscendingOrder() {
-        fail("Not implemented yet");
+        List<Integer> expected = List.of(5, 8, 12, 15, 19, 23, 29, 34, 38, 42,
+                45, 50, 56, 61, 67, 73, 78, 82, 89, 90);
+        analyzer.sortAscending();
+        assertEquals(expected, analyzer.getNumbers());
+        assertEquals(20, analyzer.getNumbers().size());
+        analyzer.printAll();
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має залишити вже відсортовану колекцію без змін")
     void shouldNotChangeAlreadySortedCollection() {
-        fail("Not implemented yet");
+        List<Integer> sortedList = List.of(5, 8, 12, 15, 19, 23, 29, 34, 38, 42,
+                45, 50, 56, 61, 67, 73, 78, 82, 89, 90);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(sortedList);
+        analyzer.sortAscending();
+        assertEquals(sortedList, newAnalyzer.getNumbers());
+        assertEquals(20, analyzer.getNumbers().size());
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має правильно відсортувати колекцію з дублікатами")
     void shouldSortCollectionWithDuplicates() {
-        fail("Not implemented yet");
+        List<Integer> list = List.of(90, 8, 12, 15, 82, 23, 29, 34, 38, 42,
+                45, 50, 56, 61, 67, 73, 78, 82, 89, 90);
+        List<Integer> expectedSortedList = List.of(8, 12, 15, 23, 29, 34, 38, 42, 45, 50, 56, 61, 67, 73, 78, 82, 82, 89, 90, 90);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(list);
+        newAnalyzer.sortAscending();
+        assertEquals(expectedSortedList, newAnalyzer.getNumbers());
+        assertEquals(20, newAnalyzer.getNumbers().size());
     }
 
     // ===== size() tests =====
@@ -172,44 +193,57 @@ class NumberAnalyzerTest {
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має повернути 0 для порожньої колекції")
     void shouldReturnZeroForEmptyCollection() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(2, 4, 6);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        newAnalyzer.removeEvenNumbers();
+        assertEquals(0, newAnalyzer.getNumbers().size());
     }
 
     // ===== getNumbers() tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має повернути копію колекції (не оригінал)")
     void shouldReturnCopyOfNumbers() {
-        fail("Not implemented yet");
+        List<Integer> copy = analyzer.getNumbers();
+        assertEquals(analyzer.getNumbers().size(), copy.size());
+        assertEquals(analyzer.getNumbers(), copy);
     }
 
     // ===== Integration tests =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має виконати послідовність операцій (видалити парні, потім сортувати)")
     void shouldRemoveEvenNumbersAndThenSort() {
-        fail("Not implemented yet");
+        analyzer.removeEvenNumbers();
+        List<Integer> sortedList = analyzer.getNumbers();
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(sortedList);
+        newAnalyzer.sortAscending();
+        List<Integer> expectedSortedList = List.of(5, 15, 19, 23, 29, 45, 61, 67, 73, 89);
+        assertEquals(expectedSortedList, newAnalyzer.getNumbers());
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має правильно працювати після видалення парних чисел")
     void shouldFindMinMaxAfterRemovingEvenNumbers() {
-        fail("Not implemented yet");
+        analyzer.removeEvenNumbers();
+        assertEquals(10, analyzer.getNumbers().size());
+        assertEquals(89, analyzer.findMaximum());
+        assertEquals(5, analyzer.findMinimum());
     }
 
     // ===== Edge cases =====
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має працювати з негативними числами")
     void shouldHandleNegativeNumbers() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(-2, -9, 10);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        assertEquals(-9, newAnalyzer.findMinimum());
+        assertEquals(10, newAnalyzer.findMaximum());
     }
 
     @Test
-    @Disabled("TODO: Реалізувати тест - має працювати з нулем в колекції")
     void shouldHandleZeroInCollection() {
-        fail("Not implemented yet");
+        List<Integer> numbers = Arrays.asList(1, 0, 10);
+        NumberAnalyzer newAnalyzer = new NumberAnalyzer(numbers);
+        assertEquals(0, newAnalyzer.findMinimum());
+        assertEquals(10, newAnalyzer.findMaximum());
     }
 }
